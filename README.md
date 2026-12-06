@@ -1,5 +1,8 @@
 # Mirops CLI
 
+[![Release](https://img.shields.io/github/v/release/miropshq/mirops-cli)](https://github.com/miropshq/mirops-cli/releases/latest)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 The `mirops-cli` is the pipeline gate for [Mirops](https://github.com/miropshq/mirops). It reads the Cluster Mirror report the Mirops operator publishes and answers, before you deploy, whether the change would break something running — and, when upgrade analysis is on, whether the cluster is ready for the next Kubernetes version. For upgrades it trusts the operator's deterministic decision; it never makes a gate from the readiness score.
 
 ## What it checks
