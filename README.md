@@ -19,10 +19,10 @@ The CLI reads the mirror report, not the live cluster, so it adds no load to the
 
 ## Install
 
-**In GitHub Actions**, use [mirops-action](https://github.com/miropshq/mirops-action) — it installs the CLI (checksum verified), runs `mirops scan` with the inputs you give it, and annotates the pull request with each `✗ BLOCK`:
+**In GitHub Actions**, use [mirops-action](https://github.com/miropshq/mirops-action) ([GitHub Marketplace](https://github.com/marketplace/actions/mirops-action)) — it installs the CLI (checksum verified), runs `mirops scan` with the inputs you give it, and annotates the pull request with each `✗ BLOCK`:
 
 ```yaml
-- uses: miropshq/mirops-action@v0.1.1
+- uses: miropshq/mirops-action@v0.1.2
   with:
     source: s3://my-reports/prod/default.mirops
     file: k8s/
