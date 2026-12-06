@@ -19,7 +19,18 @@ The CLI reads the mirror report, not the live cluster, so it adds no load to the
 
 ## Install
 
-Download the release binary for your platform from the [latest release](https://github.com/miropshq/mirops-cli/releases/latest), make it executable, and place it on your `PATH`. No `sudo` is required.
+**In GitHub Actions**, use [mirops-action](https://github.com/miropshq/mirops-action) — it installs the CLI (checksum verified), runs `mirops scan` with the inputs you give it, and annotates the pull request with each `✗ BLOCK`:
+
+```yaml
+- uses: miropshq/mirops-action@v0.1.1
+  with:
+    source: s3://my-reports/prod/default.mirops
+    file: k8s/
+    namespace: payments
+    enforce: true
+```
+
+**Anywhere else** — a laptop, GitLab CI, Jenkins — download the release binary for your platform from the [latest release](https://github.com/miropshq/mirops-cli/releases/latest), make it executable, and place it on your `PATH`. No `sudo` is required.
 
 For example, on macOS with Apple Silicon:
 
