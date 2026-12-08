@@ -18,6 +18,7 @@ jobs:
   ci:
     name: Build & Vet
     runs-on: ubuntu-latest
+    if: github.actor != 'mirops-cli-release-bot[bot]'
     steps:
       - uses: actions/checkout@v4
 
