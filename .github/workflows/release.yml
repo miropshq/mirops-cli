@@ -151,22 +151,11 @@ jobs:
               ]
             }
 
-  # ─── Reset beta to main after every push to main ───────────────────────────────
-  # Both hops squash: branch → beta, then beta → main. main gets a squash of what was on beta, so beta's
-  # own commits are copies main doesn't have. Left there, the next beta would count them again (that's
-  # how a docs change once cut v0.4.0-beta.1), and the next beta → main conflicts wherever two PRs
-  # touched the same lines — which docs-only promotions, with no release, used to leave behind. So
-  # after every push to main, released or not, beta is reset to main: the next beta counts from main.
-  # Only when the code is identical. If beta took a pull request that isn't on main yet, it's kept:
-  # after a release the job fails and beta is reset by hand; without one it only leaves a notice.
-  # beta takes changes only through pull requests; this force push gets through as the release bot
-  # GitHub App, the ruleset's one bypass. Its push runs this workflow on beta, which finds nothing to
-  # release.
+  # ─── Reset beta to main ─────────────────────────────────────────────────────
   sync-beta:
     name: Reset beta to main
     runs-on: ubuntu-latest
     needs: [semantic-release, upload]
-    # upload is skipped when nothing is released, so the job has to opt in with !cancelled().
     if: ${{ !cancelled() && github.ref_name == 'main' && needs.semantic-release.result == 'success' && needs.upload.result != 'failure' }}
     steps:
       - name: Release bot token
