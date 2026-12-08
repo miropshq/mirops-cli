@@ -156,7 +156,7 @@ jobs:
     name: Reset beta to main
     runs-on: ubuntu-latest
     needs: [semantic-release, upload]
-    if: ${{ !cancelled() && github.ref_name == 'main' && needs.semantic-release.result == 'success' && (needs.upload.result == 'success' || needs.semantic-release.outputs.new_release_published != 'true') }}
+    if: ${{ !cancelled() && github.ref_name == 'main' && needs.semantic-release.result == 'success' }}
     steps:
       - name: Release bot token
         id: bot
